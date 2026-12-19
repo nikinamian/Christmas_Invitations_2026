@@ -1,0 +1,73 @@
+type CookieArtProps = {
+  className?: string;
+  icing?: string;
+  sprinkle?: string;
+  bite?: boolean;
+};
+
+export function CookieArt({
+  className,
+  icing = "#f7d7e8",
+  sprinkle = "#e85d75",
+  bite = false,
+}: CookieArtProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 120 120"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <ellipse cx="60" cy="66" rx="46" ry="42" fill="#c9843a" />
+      <ellipse cx="60" cy="60" rx="46" ry="42" fill="#e2a85a" />
+      <ellipse cx="60" cy="58" rx="38" ry="34" fill={icing} />
+      <circle cx="42" cy="50" r="4.2" fill={sprinkle} />
+      <circle cx="70" cy="46" r="3.4" fill="#7ec8a3" />
+      <circle cx="58" cy="68" r="3.8" fill="#f2c14e" />
+      <circle cx="78" cy="64" r="3.2" fill="#7aa2e3" />
+      <circle cx="48" cy="70" r="3" fill="#fff6ea" />
+      <circle cx="36" cy="62" r="2.6" fill="#e85d75" />
+      <circle cx="66" cy="56" r="2.4" fill="#fff6ea" />
+      {bite ? (
+        <circle cx="96" cy="40" r="16" fill="#0b1d3a" />
+      ) : (
+        <circle cx="86" cy="40" r="7" fill="#d4924a" opacity="0.55" />
+      )}
+    </svg>
+  );
+}
+
+export function SquishyArt({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 120 120"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <ellipse cx="60" cy="108" rx="28" ry="6" fill="#000" opacity="0.18" />
+      <path
+        d="M28 70c0-24 14-42 32-42s32 18 32 42c0 18-12 30-32 30S28 88 28 70Z"
+        fill="#ff8fb8"
+      />
+      <path
+        d="M36 66c2-16 12-28 24-28 4 10-2 22-10 30-6 6-12 6-14-2Z"
+        fill="#ffd0e2"
+        opacity="0.8"
+      />
+      <circle cx="48" cy="68" r="5" fill="#3b2430" />
+      <circle cx="72" cy="68" r="5" fill="#3b2430" />
+      <circle cx="50" cy="66" r="1.6" fill="#fff" />
+      <circle cx="74" cy="66" r="1.6" fill="#fff" />
+      <path
+        d="M52 80c4 5 12 5 16 0"
+        fill="none"
+        stroke="#3b2430"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <circle cx="40" cy="76" r="5" fill="#ff6f9d" opacity="0.55" />
+      <circle cx="80" cy="76" r="5" fill="#ff6f9d" opacity="0.55" />
+    </svg>
+  );
+}

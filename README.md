@@ -1,2 +1,30 @@
-# Christmas_Invitations_2026
-christmas card for 2026 gathering
+# Merry Christmas
+
+A one-screen animated invitation for a tiny Christmas gathering: Santa's letter flies in, the invitation opens, and guests can sign a Nice List.
+
+## Party details
+
+- Saturday, December 19 at 6:00 PM
+- 10350 Summer Holly Circle, Los Angeles, CA 90077
+- Squishy trading white elephant, food, and cookie decorating
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL from the dev server. Tap the flying envelope, read Santa's letter, then open the invitation.
+
+## GitHub Pages
+
+This site is a static Next.js export, so it can live on GitHub Pages.
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/Christmas_Invitations_2026 npm run build
+```
+
+The built files land in `out/`. For a project site, set `NEXT_PUBLIC_BASE_PATH` to `/<repo-name>`. For a user site, leave it empty.
+
+A GitHub Actions workflow in `.github/workflows/pages.yml` builds and deploys `out/` when Pages is enabled for the repository.
