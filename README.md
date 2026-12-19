@@ -6,7 +6,8 @@ A one-screen animated invitation for a Christmas gathering: Santa's letter flies
 
 - Tuesday, December 22 at 6pm
 - 10350 Summer Holly Circle, Los Angeles, CA 90077
-- Squishy trading white elephant, food, eggnog, decorating cookies, and game night
+- Christmas pajama party: everyone must wear Christmas pajamas
+- Squishy trading white elephant, dinner, eggnog, decorating cookies, and game night
 
 ## Run locally
 

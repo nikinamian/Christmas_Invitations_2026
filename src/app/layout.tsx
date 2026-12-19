@@ -34,7 +34,7 @@ const elite = Special_Elite({
 export const metadata: Metadata = {
   title: "Merry Christmas",
   description:
-    "A Christmas invitation from Santa, with squishy trading, eggnog, decorating cookies, and game night.",
+    "A Christmas pajama party invitation from Santa, with dinner, eggnog, squishy trading, decorating cookies, and game night.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

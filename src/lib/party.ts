@@ -14,9 +14,9 @@ export const SANTA_LETTER = `My dear friend,
 
 Your name remains on the Nice List, and I am sending this invitation myself.
 
-You are asked to join a Christmas evening of good company. There will be a white elephant of squishies, a proper meal, eggnog by the fire, cookies to decorate, and games afterward.
+You are asked to join a Christmas pajama party. There will be a white elephant of squishies, dinner, eggnog by the fire, cookies to decorate, and games afterward.
 
-Please arrive in festive dress, and bring one wrapped squishy.
+Everyone must arrive in Christmas pajamas. Please bring one wrapped squishy.
 
 With sincere good wishes,
 Santa Claus`;
