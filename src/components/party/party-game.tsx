@@ -236,7 +236,8 @@ export function PartyGame() {
             <p className="invite-rule" aria-hidden="true" />
             <p className="invite-sub">
               Your company is requested this Christmas evening. Everyone must
-              wear Christmas pajamas.
+              wear Christmas pajamas. Please bring one wrapped squishy if you
+              want to participate in the white elephant!
             </p>
             <div className="invite-meta">
               <div>
