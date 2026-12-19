@@ -21,7 +21,7 @@ const mountains = Mountains_of_Christmas({
 export const metadata: Metadata = {
   title: "Merry Christmas",
   description:
-    "A tiny Christmas gathering with squishy trading, cookies, and a letter from Santa.",
+    "A Christmas invitation from Santa, with squishy trading, decorating cookies, and game night.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

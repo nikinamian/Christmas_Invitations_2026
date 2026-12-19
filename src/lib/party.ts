@@ -1,25 +1,22 @@
 export const PARTY = {
   title: "Merry Christmas",
-  dateLabel: "Saturday, December 19",
-  timeLabel: "6:00 in the evening",
+  dateLabel: "Tuesday, December 22",
+  timeLabel: "6pm",
   year: 2026,
-  startsAt: "2026-12-19T18:00:00-08:00",
+  startsAt: "2026-12-22T18:00:00-08:00",
   addressLine1: "10350 Summer Holly Circle",
   addressLine2: "Los Angeles, CA 90077",
   mapsUrl:
     "https://maps.google.com/?q=10350+Summer+Holly+Circle,+Los+Angeles,+CA+90077",
-  guestCount: "5 to 6 friends",
 } as const;
 
-export const SANTA_LETTER = `Ho ho ho, dear friend!
+export const SANTA_LETTER = `My dear friend,
 
-You made the Nice List, and I have a very special delivery. It is not a present. It is an invitation.
+Your name remains on the Nice List, and I am sending this invitation myself.
 
-A tiny Christmas gathering is happening. Think warm lights, good food, and a table full of cookies.
+You are asked to join a Christmas evening of good company. There will be a white elephant of squishies, a proper meal, cookies to decorate, and games afterward.
 
-Come trade squishies in a white elephant swap, snack, and bake or decorate cookies together.
+Please arrive in festive dress, and bring one wrapped squishy.
 
-Wear something festive. Bring one wrapped squishy. Bring your appetite.
-
-With cookie crumbs and cheer,
+With sincere good wishes,
 Santa Claus`;

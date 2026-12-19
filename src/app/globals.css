@@ -227,21 +227,71 @@
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
-.santa-paper,
 .invite-card,
-.game-panel {
-  background:
-    linear-gradient(#fff8ec, #f7ead3);
-  color: #3b2416;
-  border-radius: 22px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+.game-panel,
+.quest {
+  color: #3a2414;
+  border-radius: 18px;
+  border: 1px solid rgba(92, 42, 22, 0.38);
+  background-color: #c49a62;
+  background-image:
+    radial-gradient(ellipse at 14% 16%, rgba(122, 48, 24, 0.42), transparent 40%),
+    radial-gradient(ellipse at 86% 10%, rgba(96, 38, 20, 0.34), transparent 34%),
+    radial-gradient(ellipse at 72% 84%, rgba(138, 58, 28, 0.3), transparent 38%),
+    radial-gradient(ellipse at 18% 78%, rgba(74, 34, 18, 0.26), transparent 32%),
+    radial-gradient(circle at 48% 42%, rgba(255, 232, 196, 0.18), transparent 46%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(90, 46, 22, 0.05) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(165deg, #d8b27a 0%, #c1965c 42%, #b4844e 100%);
+  box-shadow:
+    inset 0 0 36px rgba(92, 40, 16, 0.28),
+    inset 0 1px 0 rgba(255, 236, 206, 0.28),
+    0 24px 50px rgba(0, 0, 0, 0.35);
 }
 
 .santa-paper {
+  position: relative;
+  overflow: hidden;
   width: min(520px, 92vw);
   padding: 28px 26px 24px;
+  color: #f8ead4;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 214, 170, 0.22);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.1), transparent 28%),
+    radial-gradient(circle at 82% 88%, rgba(40, 4, 10, 0.35), transparent 36%),
+    linear-gradient(165deg, #8d1c2c 0%, #6a1220 48%, #4c0d18 100%);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
   animation: paperIn 0.7s ease both;
 }
+
+.letter-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.letter-snow i {
+  position: absolute;
+  color: rgba(255, 246, 232, 0.78);
+  font-style: normal;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+.letter-snow i:nth-child(1) { top: 8%; left: 8%; font-size: 18px; }
+.letter-snow i:nth-child(2) { top: 14%; right: 10%; font-size: 14px; opacity: 0.7; }
+.letter-snow i:nth-child(3) { top: 28%; left: 4%; font-size: 12px; opacity: 0.55; }
+.letter-snow i:nth-child(4) { top: 36%; right: 6%; font-size: 20px; }
+.letter-snow i:nth-child(5) { top: 52%; left: 7%; font-size: 16px; opacity: 0.65; }
+.letter-snow i:nth-child(6) { top: 62%; right: 8%; font-size: 13px; opacity: 0.6; }
+.letter-snow i:nth-child(7) { bottom: 18%; left: 12%; font-size: 15px; }
+.letter-snow i:nth-child(8) { bottom: 10%; right: 14%; font-size: 18px; opacity: 0.75; }
+.letter-snow i:nth-child(9) { top: 6%; left: 46%; font-size: 11px; opacity: 0.5; }
+.letter-snow i:nth-child(10) { bottom: 6%; left: 48%; font-size: 12px; opacity: 0.55; }
 
 .paper-kicker,
 .invite-kicker {
@@ -252,12 +302,28 @@
   color: #9b1d2e;
 }
 
+.santa-paper .paper-kicker {
+  position: relative;
+  z-index: 1;
+  color: #f0d2a0;
+}
+
 .santa-hand {
+  position: relative;
+  z-index: 1;
   margin: 0 0 18px;
   white-space: pre-wrap;
   font-family: var(--font-caveat), cursive;
   font-size: 26px;
   line-height: 1.25;
+  color: #f8ead4;
+}
+
+.santa-paper .party-btn {
+  position: relative;
+  z-index: 1;
+  background: #f0d2a0 !important;
+  color: #5c101c !important;
 }
 
 .invite-stage {
@@ -279,12 +345,12 @@
   font-family: var(--font-mountains), serif;
   font-size: clamp(34px, 6vw, 52px);
   line-height: 0.95;
-  color: #9b1d2e;
+  color: #6d1a22;
 }
 
 .invite-sub,
 .game-panel p {
-  color: #6b4630;
+  color: #4a2c1c;
 }
 
 .invite-meta {
@@ -299,15 +365,15 @@
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #9b1d2e;
+  color: #6d1a22;
 }
 
 .countdown {
   margin: 0 0 16px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: #f3e0c4;
-  color: #6b2a22;
+  background: rgba(92, 40, 18, 0.16);
+  color: #4a2218;
 }
 
 .invite-actions,
@@ -327,8 +393,8 @@
 }
 
 .party-btn.ghosty {
-  background: #f3e0c4 !important;
-  color: #3b2416 !important;
+  background: rgba(255, 236, 206, 0.72) !important;
+  color: #3a2414 !important;
 }
 
 .quest-board {
@@ -341,9 +407,6 @@
   gap: 10px;
   align-items: center;
   padding: 12px;
-  border-radius: 18px;
-  background: #fff6e8;
-  color: #3b2416;
 }
 
 .quest p,
@@ -409,7 +472,7 @@
   gap: 8px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: #fff;
+  background: rgba(255, 236, 206, 0.7);
 }
 
 .nice-stamp {
@@ -471,7 +534,7 @@
   border: 0;
   border-radius: 999px;
   padding: 8px 10px;
-  background: #f3e0c4;
+  background: rgba(255, 236, 206, 0.78);
   cursor: pointer;
 }
 
@@ -562,6 +625,9 @@
   }
   .invite-card h1 {
     font-size: 34px;
+  }
+  .quest-board {
+    width: min(420px, 100%);
   }
   .invite-meta {
     grid-template-columns: 1fr;

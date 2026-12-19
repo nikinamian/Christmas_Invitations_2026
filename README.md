@@ -1,12 +1,12 @@
 # Merry Christmas
 
-A one-screen animated invitation for a tiny Christmas gathering: Santa's letter flies in, the invitation opens, and guests can sign a Nice List.
+A one-screen animated invitation for a Christmas gathering: Santa's letter flies in, the invitation opens, and guests can sign a Nice List.
 
 ## Party details
 
-- Saturday, December 19 at 6:00 PM
+- Tuesday, December 22 at 6pm
 - 10350 Summer Holly Circle, Los Angeles, CA 90077
-- Squishy trading white elephant, food, and cookie decorating
+- Squishy trading white elephant, food, decorating cookies, and game night
 
 ## Run locally
 

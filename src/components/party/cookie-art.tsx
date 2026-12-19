@@ -37,6 +37,25 @@ export function CookieArt({
   );
 }
 
+export function GameArt({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 120 120"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="18" y="28" width="52" height="70" rx="8" fill="#f4e4c4" stroke="#8a4a28" strokeWidth="3" />
+      <rect x="50" y="22" width="52" height="70" rx="8" fill="#fff6e8" stroke="#8a4a28" strokeWidth="3" />
+      <circle cx="76" cy="48" r="7" fill="#9b1d2e" />
+      <circle cx="76" cy="68" r="7" fill="#9b1d2e" />
+      <path d="M68 86h16" stroke="#9b1d2e" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="44" cy="52" r="6" fill="#2f7d4a" />
+      <circle cx="44" cy="74" r="6" fill="#2f7d4a" />
+    </svg>
+  );
+}
+
 export function SquishyArt({ className }: { className?: string }) {
   return (
     <svg

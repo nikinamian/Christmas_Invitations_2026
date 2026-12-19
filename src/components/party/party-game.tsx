@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CookieArt, SquishyArt } from "@/components/party/cookie-art";
+import { CookieArt, GameArt, SquishyArt } from "@/components/party/cookie-art";
 import { FestiveBackground } from "@/components/party/festive-background";
 import {
   addLocalGuest,
@@ -32,10 +32,11 @@ function useCountdown() {
   }, []);
 
   const diff = Math.max(0, target - now);
-  const hours = Math.floor(diff / 3_600_000);
+  const days = Math.floor(diff / 86_400_000);
+  const hours = Math.floor((diff % 86_400_000) / 3_600_000);
   const minutes = Math.floor((diff % 3_600_000) / 60_000);
   const seconds = Math.floor((diff % 60_000) / 1000);
-  return { hours, minutes, seconds, started: diff === 0 };
+  return { days, hours, minutes, seconds, started: diff === 0 };
 }
 
 export function PartyGame() {
@@ -102,6 +103,18 @@ export function PartyGame() {
       {stage === "letter" && (
         <section className="paper-stage">
           <article className="santa-paper">
+            <span className="letter-snow" aria-hidden="true">
+              <i>❄</i>
+              <i>❅</i>
+              <i>❄</i>
+              <i>❆</i>
+              <i>❄</i>
+              <i>❅</i>
+              <i>❄</i>
+              <i>❆</i>
+              <i>❄</i>
+              <i>❅</i>
+            </span>
             <p className="paper-kicker">From the desk of Santa Claus</p>
             <pre className="santa-hand">{SANTA_LETTER}</pre>
             <Button
@@ -117,11 +130,11 @@ export function PartyGame() {
       {stage === "party" && (
         <section className="invite-stage">
           <header className="invite-card">
-            <p className="invite-kicker">Santa says you are invited</p>
+            <p className="invite-kicker">By invitation of Santa Claus</p>
             <h1>{PARTY.title}</h1>
             <p className="invite-sub">
-              A tiny gathering for {PARTY.guestCount}. Squishy trading, food, and
-              cookies.
+              Your company is requested this Christmas evening. Come warmly
+              dressed, and come ready to stay awhile.
             </p>
             <div className="invite-meta">
               <div>
@@ -143,8 +156,8 @@ export function PartyGame() {
             </div>
             <p className="countdown">
               {countdown.started
-                ? "The party is starting. Come in from the snow."
-                : `Sleigh arrives in ${countdown.hours}h ${countdown.minutes}m ${countdown.seconds}s`}
+                ? "The party has begun. Come in from the cold."
+                : `Until the party: ${countdown.days}d ${countdown.hours}h ${countdown.minutes}m ${countdown.seconds}s`}
             </p>
             <div className="invite-actions">
               <Button
@@ -184,8 +197,15 @@ export function PartyGame() {
             <div className="quest">
               <CookieArt className="quest-icon" icing="#ffe6a8" />
               <div>
-                <strong>Cookie night</strong>
-                <p>We will bake or decorate cookies together.</p>
+                <strong>Decorating cookies</strong>
+                <p>Icing, sprinkles, and a steady hand.</p>
+              </div>
+            </div>
+            <div className="quest">
+              <GameArt className="quest-icon" />
+              <div>
+                <strong>Game night</strong>
+                <p>A few games on the side, after the cookies.</p>
               </div>
             </div>
             <button
@@ -288,8 +308,7 @@ export function PartyGame() {
                   {PARTY.addressLine2}
                 </p>
                 <p>
-                  {PARTY.dateLabel} at {PARTY.timeLabel}. Look for the house
-                  covered in Christmas lights.
+                  {PARTY.dateLabel} at {PARTY.timeLabel}.
                 </p>
                 <a className="party-link" href={PARTY.mapsUrl} target="_blank" rel="noreferrer">
                   Open in Maps

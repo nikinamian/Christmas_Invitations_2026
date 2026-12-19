@@ -61,7 +61,7 @@ export function addLocalGuest(name: string): { guests: Guest[]; error?: string }
     return { guests, error: "That name is already on the Nice List." };
   }
   if (guests.length >= 24) {
-    return { guests, error: "The Nice List is full for this tiny party." };
+    return { guests, error: "The Nice List is full for this gathering." };
   }
 
   const next = [
