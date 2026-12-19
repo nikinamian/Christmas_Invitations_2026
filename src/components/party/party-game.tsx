@@ -381,7 +381,11 @@ export function PartyGame() {
             {panel === "kitchen" && (
               <>
                 <h2>Cookie kitchen</h2>
-                <p>Tap at least two toppings to finish your cookie.</p>
+                <p>
+                  Tap at least two toppings to finish your cookie.
+                  {" "}
+                  {Math.min(toppings.length, 2)} of 2 toppings.
+                </p>
                 <div className="kitchen-cookie">
                   <CookieArt icing="#f6d7a8" />
                   {toppings.includes("sprinkles") && <span className="topping sprinkles" />}

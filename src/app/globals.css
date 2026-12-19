@@ -73,6 +73,7 @@
 
 .party-root {
   position: relative;
+  height: 100dvh;
   min-height: 100dvh;
   overflow: hidden;
 }
@@ -382,7 +383,7 @@
   position: relative;
   overflow: hidden;
   width: min(540px, 92vw);
-  padding: 32px 28px 26px;
+  padding: 36px 36px 28px;
   color: #f8ead4;
   border-radius: 3px;
   border: 1px solid rgba(255, 214, 170, 0.28);
@@ -410,14 +411,14 @@
   height: 22px;
 }
 
-.letter-snow svg:nth-child(1) { top: 8%; left: 8%; }
-.letter-snow svg:nth-child(2) { top: 12%; right: 10%; width: 16px; opacity: 0.7; }
-.letter-snow svg:nth-child(3) { top: 30%; left: 5%; width: 14px; opacity: 0.55; }
-.letter-snow svg:nth-child(4) { top: 38%; right: 6%; width: 24px; }
-.letter-snow svg:nth-child(5) { top: 56%; left: 8%; opacity: 0.65; }
-.letter-snow svg:nth-child(6) { bottom: 16%; right: 10%; width: 18px; }
-.letter-snow svg:nth-child(7) { bottom: 8%; left: 16%; width: 15px; opacity: 0.7; }
-.letter-snow svg:nth-child(8) { top: 6%; left: 46%; width: 13px; opacity: 0.5; }
+.letter-snow svg:nth-child(1) { top: 10px; left: 10px; width: 26px; }
+.letter-snow svg:nth-child(2) { top: 12px; right: 12px; width: 22px; }
+.letter-snow svg:nth-child(3) { top: 42%; left: 8px; width: 20px; }
+.letter-snow svg:nth-child(4) { top: 46%; right: 8px; width: 26px; }
+.letter-snow svg:nth-child(5) { bottom: 54px; left: 10px; width: 22px; }
+.letter-snow svg:nth-child(6) { bottom: 16px; right: 12px; width: 24px; }
+.letter-snow svg:nth-child(7) { bottom: 14px; left: 42%; width: 18px; }
+.letter-snow svg:nth-child(8) { top: 10px; left: 46%; width: 18px; }
 
 .paper-kicker,
 .invite-kicker,
@@ -461,11 +462,20 @@
 }
 
 .invite-card {
-  width: min(430px, calc(100vw - 360px));
+  width: min(460px, calc(100vw - 340px));
   min-width: 0;
-  flex: 0 1 430px;
-  padding: 34px 28px 26px;
+  flex: 0 1 460px;
+  padding: 44px 32px 40px;
   animation: paperIn 0.6s ease both;
+}
+
+.invite-kicker {
+  padding: 0 28px;
+  text-align: center;
+}
+
+.invite-actions {
+  padding-bottom: 4px;
 }
 
 .invite-card h1,
@@ -473,9 +483,10 @@
   margin: 0;
   font-family: var(--font-italianno), cursive;
   font-weight: 400;
-  font-size: clamp(52px, 8vw, 78px);
+  font-size: clamp(52px, 7vw, 72px);
   line-height: 0.85;
   color: #9b1830;
+  text-align: center;
 }
 
 .game-panel h2 {
@@ -574,7 +585,11 @@
 
 .quest-board-title {
   margin: 0;
-  color: #ffe7a8;
+  padding: 6px 10px;
+  color: #fff4d2;
+  background: rgba(42, 12, 36, 0.78);
+  border: 1px solid rgba(255, 214, 140, 0.4);
+  text-align: center;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
@@ -622,8 +637,8 @@
 }
 
 .replay {
-  border: 1px solid rgba(255, 214, 140, 0.4);
-  background: rgba(42, 12, 36, 0.78);
+  border: 1px solid rgba(255, 214, 140, 0.55);
+  background: rgba(72, 18, 42, 0.92);
   color: #fff6e4;
   cursor: pointer;
   text-align: center;
@@ -899,14 +914,18 @@
   .invite-stage {
     flex-direction: column;
     justify-content: flex-start;
-    padding: 72px 14px 72px;
-    overflow: auto;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 64px 14px 28px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     pointer-events: auto;
   }
   .invite-card {
     width: min(430px, 100%);
     flex-basis: auto;
-    padding: 28px 18px 20px;
+    padding: 40px 22px 36px;
   }
   .quest-board {
     flex-basis: auto;
