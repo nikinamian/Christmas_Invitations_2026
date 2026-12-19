@@ -13,8 +13,9 @@ import {
 import { HollyCorner, SnowflakeMark } from "@/components/party/vintage-bits";
 import { FestiveBackground } from "@/components/party/festive-background";
 import {
-  addLocalGuest,
-  readLocalGuests,
+  addSharedGuest,
+  loadSharedGuests,
+  refreshSharedGuests,
   type Guest,
 } from "@/lib/guest-store";
 import { PARTY, SANTA_LETTER } from "@/lib/party";
@@ -23,7 +24,6 @@ type Stage = "flying" | "sealed" | "opening" | "letter" | "party";
 type Panel = "none" | "list" | "kitchen" | "map" | "gift" | "eggnog" | "games" | "btc";
 type QuestId = "gift" | "cookie" | "eggnog" | "games" | "list" | "btc";
 type BtcGuess = "up" | "down";
-type CoinFlip = "yes" | "no";
 
 const TOPPINGS = [
   { id: "sprinkles", label: "Sprinkles", color: "#e85d75" },
@@ -66,8 +66,8 @@ function writeQuests(quests: QuestId[]) {
   window.localStorage.setItem(QUEST_KEY, JSON.stringify(quests));
 }
 
-function btcMatched(guess: BtcGuess, flip: CoinFlip) {
-  return (guess === "up" && flip === "yes") || (guess === "down" && flip === "no");
+function btcMatched(guess: BtcGuess, flip: BtcGuess) {
+  return guess === flip;
 }
 
 function useCountdown() {
@@ -93,6 +93,9 @@ export function PartyGame() {
   const [guests, setGuests] = useState<Guest[]>([]);
   const [name, setName] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
+  const [listError, setListError] = useState<string | null>(null);
+  const [listLoading, setListLoading] = useState(false);
+  const [savingName, setSavingName] = useState(false);
   const [justAdded, setJustAdded] = useState<string | null>(null);
   const [toppings, setToppings] = useState<string[]>([]);
   const [quests, setQuests] = useState<QuestId[]>([]);
@@ -100,7 +103,7 @@ export function PartyGame() {
   const [eggnog, setEggnog] = useState(0);
   const [card, setCard] = useState<string | null>(null);
   const [btcGuess, setBtcGuess] = useState<BtcGuess | null>(null);
-  const [btcFlip, setBtcFlip] = useState<CoinFlip | null>(null);
+  const [btcFlip, setBtcFlip] = useState<BtcGuess | null>(null);
   const [found, setFound] = useState<string[]>([]);
   const countdown = useCountdown();
 
@@ -125,22 +128,56 @@ export function PartyGame() {
     window.setTimeout(() => setStage("letter"), 900);
   }
 
-  function checkIn(event: FormEvent) {
+  async function checkIn(event: FormEvent) {
     event.preventDefault();
-    const result = addLocalGuest(name);
+    if (savingName) return;
+    setSavingName(true);
+    const result = await addSharedGuest(name);
     setGuests(result.guests);
+    setSavingName(false);
     if (result.error) {
       setFormError(result.error);
+      setListError(null);
       return;
     }
     setFormError(null);
+    setListError(null);
     setJustAdded(name.trim());
     setName("");
     completeQuest("list");
   }
 
+  useEffect(() => {
+    if (panel !== "list") return;
+    let cancelled = false;
+
+    async function pullList(uploadLocal: boolean) {
+      if (uploadLocal) setListLoading(true);
+      try {
+        const next = uploadLocal ? await loadSharedGuests() : await refreshSharedGuests();
+        if (cancelled) return;
+        setGuests(next);
+        setListError(null);
+      } catch {
+        if (cancelled) return;
+        setListError("The Nice List could not be reached. Try again in a moment.");
+      } finally {
+        if (!cancelled) setListLoading(false);
+      }
+    }
+
+    void pullList(true);
+    const id = window.setInterval(() => {
+      void pullList(false);
+    }, 4000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, [panel]);
+
   function playBtc(guess: BtcGuess) {
-    const flip: CoinFlip = Math.random() < 0.5 ? "yes" : "no";
+    const flip: BtcGuess = Math.random() < 0.5 ? "up" : "down";
     setBtcGuess(guess);
     setBtcFlip(flip);
     completeQuest("btc");
@@ -286,7 +323,6 @@ export function PartyGame() {
               <Button
                 className="party-btn"
                 onClick={() => {
-                  setGuests(readLocalGuests());
                   setPanel("list");
                 }}
               >
@@ -370,7 +406,7 @@ export function PartyGame() {
             {panel === "list" && (
               <>
                 <h2>Santa&apos;s Nice List</h2>
-                <p>Write your name if you are coming. Your name goes on Santa&apos;s Nice List.</p>
+                <p>Write your name if you are coming. Everyone sees this same list, and each name can be added only once.</p>
                 <form className="checkin-form" onSubmit={checkIn}>
                   <Input
                     value={name}
@@ -379,15 +415,18 @@ export function PartyGame() {
                     aria-label="Your name"
                     className="name-input"
                   />
-                  <Button type="submit" className="party-btn">
-                    I am coming
+                  <Button type="submit" className="party-btn" disabled={savingName}>
+                    {savingName ? "Saving..." : "I am coming"}
                   </Button>
                 </form>
                 {formError && <p className="form-error">{formError}</p>}
+                {listError && <p className="form-error">{listError}</p>}
                 {justAdded && (
                   <p className="stamp-note">{justAdded} is on the Nice List.</p>
                 )}
-                {guests.length === 0 ? (
+                {listLoading && guests.length === 0 ? (
+                  <p className="empty-list">Santa is checking the Nice List...</p>
+                ) : guests.length === 0 ? (
                   <p className="empty-list">The list is waiting for the first name.</p>
                 ) : (
                   <ol className="nice-list">
@@ -507,7 +546,7 @@ export function PartyGame() {
             {panel === "btc" && (
               <>
                 <h2>BTC up and down</h2>
-                <p>Guess whether BTC goes up or down. A random yes or no decides it. Up matches yes, and down matches no.</p>
+                <p>Guess whether BTC goes up or down. A random up or down decides it, and the two have to match.</p>
                 <div className="btc-guesses">
                   <Button
                     className="party-btn"
@@ -525,7 +564,7 @@ export function PartyGame() {
                 {btcGuess && btcFlip && (
                   <p className="game-card">
                     You guessed {btcGuess}. The flip was {btcFlip}.{" "}
-                    {btcMatched(btcGuess, btcFlip) ? "you get $5" : "No match this time."}
+                    {btcMatched(btcGuess, btcFlip) ? "Congrats, you get $5" : "Sorry, u lost $5"}
                   </p>
                 )}
               </>

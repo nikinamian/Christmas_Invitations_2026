@@ -1,6 +1,6 @@
 # Merry Christmas
 
-A one-screen animated invitation for a Christmas gathering: Santa's letter flies in, the invitation opens, and guests can sign a Nice List.
+A one-screen animated invitation for a Christmas gathering: Santa's letter flies in, the invitation opens, and guests can sign a shared Nice List. Each name can be added only once, and everyone sees the same names.
 
 ## Party details
 
