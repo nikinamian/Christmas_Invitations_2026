@@ -228,42 +228,47 @@
 
 .envelope-back,
 .envelope-front,
-.envelope-flap,
-.envelope-letter-peek {
+.envelope-flap {
   position: absolute;
   inset: 0;
+  background: #f3e4c8;
 }
 
 .envelope-back {
-  background:
-    repeating-linear-gradient(90deg, #f4e4c4 0 10px, #f7ead2 10px 20px);
   border-radius: 4px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
-  border: 1px solid #c9a36e;
-}
-
-.envelope-letter-peek {
-  inset: 16px 22px auto;
-  height: 118px;
-  background: #7a1524;
-  color: #f8ead4;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-italianno), cursive;
-  font-size: 34px;
-  border-radius: 2px;
-}
-
-.envelope.opening .envelope-letter-peek {
-  animation: letterSlide 0.9s ease forwards;
+  border: 1px solid #d7c09a;
 }
 
 .envelope-front {
-  top: 42%;
-  background:
-    linear-gradient(#efe0c0, #dcc49a);
-  clip-path: polygon(0 28%, 50% 78%, 100% 28%, 100% 100%, 0 100%);
+  top: 36%;
+  clip-path: polygon(0 18%, 50% 68%, 100% 18%, 100% 100%, 0 100%);
   border-radius: 0 0 4px 4px;
+}
+
+.envelope-front::before,
+.envelope-flap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.envelope-front::before {
+  background:
+    linear-gradient(32deg, transparent 49.2%, rgba(138, 98, 58, 0.38) 50%, transparent 50.8%) 0 0 / 50% 70% no-repeat,
+    linear-gradient(-32deg, transparent 49.2%, rgba(138, 98, 58, 0.38) 50%, transparent 50.8%) 100% 0 / 50% 70% no-repeat;
+}
+
+.envelope-flap {
+  clip-path: polygon(0 0, 50% 62%, 100% 0);
+  transform-origin: top center;
+}
+
+.envelope-flap::before {
+  background:
+    linear-gradient(148deg, transparent 49.2%, rgba(138, 98, 58, 0.42) 50%, transparent 50.8%) 0 0 / 50% 100% no-repeat,
+    linear-gradient(-148deg, transparent 49.2%, rgba(138, 98, 58, 0.42) 50%, transparent 50.8%) 100% 0 / 50% 100% no-repeat;
 }
 
 .envelope-address {
@@ -294,12 +299,6 @@
   text-align: center;
   transform: rotate(-12deg);
   opacity: 0.8;
-}
-
-.envelope-flap {
-  background: linear-gradient(#f3e2c0, #e2c89a);
-  clip-path: polygon(0 0, 50% 62%, 100% 0);
-  transform-origin: top center;
 }
 
 .envelope.opening .envelope-flap {
@@ -883,10 +882,6 @@
 
 @keyframes flapOpen {
   to { transform: rotateX(180deg); opacity: 0.2; }
-}
-
-@keyframes letterSlide {
-  to { transform: translateY(-46px); }
 }
 
 @keyframes paperIn {

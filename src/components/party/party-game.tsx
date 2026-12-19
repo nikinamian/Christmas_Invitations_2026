@@ -173,7 +173,6 @@ export function PartyGame() {
             aria-label="Open Santa's letter"
           >
             <span className="envelope-back" />
-            <span className="envelope-letter-peek">A Christmas invitation</span>
             <span className="envelope-flap" />
             <span className="envelope-front">
               <span className="envelope-address">
