@@ -56,6 +56,36 @@ export function GameArt({ className }: { className?: string }) {
   );
 }
 
+export function EggnogArt({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 120 120"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <ellipse cx="58" cy="104" rx="26" ry="6" fill="#3a2414" opacity="0.18" />
+      <path
+        d="M30 42h52c2 0 4 2 4 5v28c0 16-12 28-28 28S30 91 30 75V47c0-3 2-5 4-5Z"
+        fill="#efe0c4"
+        stroke="#6b3d24"
+        strokeWidth="3"
+      />
+      <path
+        d="M86 52h10c8 0 12 6 12 14s-5 14-14 14H86"
+        fill="none"
+        stroke="#6b3d24"
+        strokeWidth="3"
+      />
+      <path d="M36 50h40v18c0 10-8 18-20 18s-20-8-20-18V50Z" fill="#f6edd8" />
+      <ellipse cx="56" cy="50" rx="20" ry="6" fill="#fff8ea" />
+      <circle cx="50" cy="48" r="2" fill="#c4a06a" />
+      <circle cx="60" cy="47" r="1.6" fill="#8d1d28" />
+      <path d="M48 36c4-8 12-8 16 0" fill="none" stroke="#8d1d28" strokeWidth="2" />
+    </svg>
+  );
+}
+
 export function SquishyArt({ className }: { className?: string }) {
   return (
     <svg

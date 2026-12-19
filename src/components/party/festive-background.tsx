@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { ChristmasHouse } from "@/components/party/christmas-house";
+import { PaperGrain } from "@/components/party/vintage-bits";
 
 type Flake = {
   x: number;
@@ -66,8 +67,17 @@ export function FestiveBackground() {
 
   return (
     <div className="festive-bg">
+      <PaperGrain />
       <ChristmasHouse />
+      <div className="light-string" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, index) => (
+          <i key={index} className={`bulb b${(index % 5) + 1}`} />
+        ))}
+      </div>
       <canvas ref={canvasRef} className="snow-canvas" />
+      <div className="cozy-glow" />
+      <div className="vintage-vignette" />
+      <div className="vintage-grain" />
     </div>
   );
 }

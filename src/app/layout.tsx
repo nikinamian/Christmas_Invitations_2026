@@ -1,34 +1,47 @@
 import type { Metadata } from "next";
-import { Caveat, Fredoka, Mountains_of_Christmas } from "next/font/google";
+import {
+  Cinzel,
+  Cormorant_Garamond,
+  Italianno,
+  Special_Elite,
+} from "next/font/google";
 import "./globals.css";
 
-const fredoka = Fredoka({
-  variable: "--font-fredoka",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
   subsets: ["latin"],
+  weight: ["400", "600", "700"],
 });
 
-const mountains = Mountains_of_Christmas({
-  variable: "--font-mountains",
+const italianno = Italianno({
+  variable: "--font-italianno",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: "400",
+});
+
+const elite = Special_Elite({
+  variable: "--font-elite",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
   title: "Merry Christmas",
   description:
-    "A Christmas invitation from Santa, with squishy trading, decorating cookies, and game night.",
+    "A Christmas invitation from Santa, with squishy trading, eggnog, decorating cookies, and game night.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fredoka.variable} ${caveat.variable} ${mountains.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${cinzel.variable} ${italianno.variable} ${elite.variable} h-full antialiased`}
     >
       <body className="min-h-full overflow-hidden">{children}</body>
     </html>

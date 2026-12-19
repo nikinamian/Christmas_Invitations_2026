@@ -8,17 +8,17 @@ export function ChristmasHouse() {
     >
       <defs>
         <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0a1630" />
-          <stop offset="55%" stopColor="#16345c" />
-          <stop offset="100%" stopColor="#1d4a3c" />
+        <stop offset="0%" stopColor="#2a1050" />
+        <stop offset="45%" stopColor="#7a2458" />
+        <stop offset="100%" stopColor="#1f6a4a" />
         </linearGradient>
         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#f4e2c4" />
           <stop offset="100%" stopColor="#e2c49a" />
         </linearGradient>
         <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#8d2433" />
-          <stop offset="100%" stopColor="#5e1522" />
+        <stop offset="0%" stopColor="#e23a4a" />
+        <stop offset="100%" stopColor="#9b1830" />
         </linearGradient>
         <linearGradient id="snowCap" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#ffffff" />
@@ -51,9 +51,9 @@ export function ChristmasHouse() {
 
       <g className="yard-tree left-tree">
         <rect x="168" y="560" width="22" height="70" rx="4" fill="#6b3b22" />
-        <polygon points="179,300 90,470 268,470" fill="#1f6b43" />
-        <polygon points="179,360 78,530 280,530" fill="#185837" />
-        <polygon points="179,430 70,590 288,590" fill="#13482d" />
+        <polygon points="179,300 90,470 268,470" fill="#1f9a52" />
+        <polygon points="179,360 78,530 280,530" fill="#178244" />
+        <polygon points="179,430 70,590 288,590" fill="#126b38" />
         <polygon points="179,292 150,340 208,340" fill="#f4fbff" />
         <circle className="twinkle-light l1" cx="140" cy="430" r="7" fill="#ff5d73" />
         <circle className="twinkle-light l2" cx="210" cy="455" r="7" fill="#ffe08a" />
@@ -66,9 +66,9 @@ export function ChristmasHouse() {
 
       <g className="yard-tree right-tree">
         <rect x="1008" y="575" width="18" height="58" rx="4" fill="#6b3b22" />
-        <polygon points="1017,360 948,500 1086,500" fill="#1f6b43" />
-        <polygon points="1017,410 936,555 1098,555" fill="#185837" />
-        <polygon points="1017,470 928,600 1106,600" fill="#13482d" />
+        <polygon points="1017,360 948,500 1086,500" fill="#1f9a52" />
+        <polygon points="1017,410 936,555 1098,555" fill="#178244" />
+        <polygon points="1017,470 928,600 1106,600" fill="#126b38" />
         <circle className="twinkle-light l2" cx="990" cy="470" r="6" fill="#ff5d73" />
         <circle className="twinkle-light l3" cx="1044" cy="500" r="6" fill="#ffe08a" />
         <circle className="twinkle-light l1" cx="980" cy="530" r="6" fill="#7dffb3" />
