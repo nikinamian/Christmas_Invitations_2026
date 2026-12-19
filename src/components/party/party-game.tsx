@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
+  BtcArt,
   CookieArt,
   EggnogArt,
   GameArt,
@@ -19,8 +20,10 @@ import {
 import { PARTY, SANTA_LETTER } from "@/lib/party";
 
 type Stage = "flying" | "sealed" | "opening" | "letter" | "party";
-type Panel = "none" | "list" | "kitchen" | "map" | "gift" | "eggnog" | "games";
-type QuestId = "gift" | "cookie" | "eggnog" | "games" | "list";
+type Panel = "none" | "list" | "kitchen" | "map" | "gift" | "eggnog" | "games" | "btc";
+type QuestId = "gift" | "cookie" | "eggnog" | "games" | "list" | "btc";
+type BtcGuess = "up" | "down";
+type CoinFlip = "yes" | "no";
 
 const TOPPINGS = [
   { id: "sprinkles", label: "Sprinkles", color: "#e85d75" },
@@ -63,6 +66,10 @@ function writeQuests(quests: QuestId[]) {
   window.localStorage.setItem(QUEST_KEY, JSON.stringify(quests));
 }
 
+function btcMatched(guess: BtcGuess, flip: CoinFlip) {
+  return (guess === "up" && flip === "yes") || (guess === "down" && flip === "no");
+}
+
 function useCountdown() {
   const target = useMemo(() => new Date(PARTY.startsAt).getTime(), []);
   const [now, setNow] = useState(() => Date.now());
@@ -92,6 +99,8 @@ export function PartyGame() {
   const [unwraps, setUnwraps] = useState(0);
   const [eggnog, setEggnog] = useState(0);
   const [card, setCard] = useState<string | null>(null);
+  const [btcGuess, setBtcGuess] = useState<BtcGuess | null>(null);
+  const [btcFlip, setBtcFlip] = useState<CoinFlip | null>(null);
   const [found, setFound] = useState<string[]>([]);
   const countdown = useCountdown();
 
@@ -128,6 +137,13 @@ export function PartyGame() {
     setJustAdded(name.trim());
     setName("");
     completeQuest("list");
+  }
+
+  function playBtc(guess: BtcGuess) {
+    const flip: CoinFlip = Math.random() < 0.5 ? "yes" : "no";
+    setBtcGuess(guess);
+    setBtcFlip(flip);
+    completeQuest("btc");
   }
 
   function addTopping(id: string) {
@@ -263,7 +279,7 @@ export function PartyGame() {
                 : `Until the party: ${countdown.days}d ${countdown.hours}h ${countdown.minutes}m ${countdown.seconds}s`}
             </p>
             <p className="quest-progress">
-              Evening quests {questCount} of 5
+              Evening quests {questCount} of 6
               {found.length > 0 ? ` · ornaments ${found.length} of ${ORNAMENTS.length}` : ""}
             </p>
             <div className="invite-actions">
@@ -319,6 +335,14 @@ export function PartyGame() {
                 <p>{quests.includes("games") ? "Card drawn." : "Draw a party card."}</p>
               </div>
               {quests.includes("games") && <span className="quest-stamp">DONE</span>}
+            </button>
+            <button type="button" className="quest" onClick={() => setPanel("btc")}>
+              <BtcArt className="quest-icon" />
+              <div>
+                <strong>BTC up and down</strong>
+                <p>{quests.includes("btc") ? "Guess locked in." : "Guess up or down."}</p>
+              </div>
+              {quests.includes("btc") && <span className="quest-stamp">DONE</span>}
             </button>
             <button
               type="button"
@@ -477,6 +501,33 @@ export function PartyGame() {
                   Draw a card
                 </Button>
                 {card && <p className="game-card">{card}</p>}
+              </>
+            )}
+
+            {panel === "btc" && (
+              <>
+                <h2>BTC up and down</h2>
+                <p>Guess whether BTC goes up or down. A random yes or no decides it. Up matches yes, and down matches no.</p>
+                <div className="btc-guesses">
+                  <Button
+                    className="party-btn"
+                    onClick={() => playBtc("up")}
+                  >
+                    Up
+                  </Button>
+                  <Button
+                    className="party-btn ghosty"
+                    onClick={() => playBtc("down")}
+                  >
+                    Down
+                  </Button>
+                </div>
+                {btcGuess && btcFlip && (
+                  <p className="game-card">
+                    You guessed {btcGuess}. The flip was {btcFlip}.{" "}
+                    {btcMatched(btcGuess, btcFlip) ? "you get $5" : "No match this time."}
+                  </p>
+                )}
               </>
             )}
 

@@ -56,6 +56,23 @@ export function GameArt({ className }: { className?: string }) {
   );
 }
 
+export function BtcArt({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 120 120"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="60" cy="60" r="42" fill="#f2a93b" stroke="#8a4a28" strokeWidth="3" />
+      <path
+        d="M48 34h8v-8h8v8h6c8 0 14 5 14 12 0 5-3 9-8 11 6 2 10 6 10 12 0 8-7 13-16 13h-6v8h-8v-8h-8v-8h6V42h-6v-8Zm16 16v10h6c4 0 6-2 6-5s-2-5-6-5h-6Zm0 18v12h7c4 0 7-2 7-6s-3-6-7-6h-7Z"
+        fill="#fff6e4"
+      />
+    </svg>
+  );
+}
+
 export function EggnogArt({ className }: { className?: string }) {
   return (
     <svg
